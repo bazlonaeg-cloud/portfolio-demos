@@ -90,12 +90,27 @@
       if (notes) lines.push('التفاصيل: ' + notes);
 
       var url = 'https://wa.me/' + DEMO_WA + '?text=' + encodeURIComponent(lines.join('\n'));
-      var win = window.open(url, '_blank', 'noopener');
-      if (!win) {
-        setNote('المتصفح منع فتح واتساب. اضغط هنا: ' + url, true);
-      } else {
-        setNote('اتفتحت رسالة واتساب فيها بياناتك. (ده رقم تجريبي في نسخة العرض)');
+
+      /* بنفتح واتساب في تاب جديد، ومش بنعتمد على القيمة اللي window.open بترجعها:
+         في كروم بترجع null مع noopener حتى لو التاب اتفتح فعلًا. */
+      try { window.open(url, '_blank', 'noopener'); } catch (err) {}
+
+      if (note) {
+        note.classList.remove('err');
+        note.innerHTML = '';
+        note.appendChild(document.createTextNode(
+          'اتفتحت رسالة واتساب فيها بياناتك. (ده رقم تجريبي في نسخة العرض) لو مفتحتش، '));
+        var link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'اضغط هنا';
+        note.appendChild(link);
+        note.appendChild(document.createTextNode('.'));
       }
+
+      /* تفريغ الحقول بعد الإرسال */
+      form.reset();
     });
   }
 })();

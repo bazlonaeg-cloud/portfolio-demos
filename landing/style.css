@@ -369,3 +369,18 @@ input::placeholder,textarea::placeholder{color:#9aaaa4}
   .section{padding:52px 0}
   .fab{width:52px;height:52px;inset-inline-start:14px;bottom:14px}
 }
+
+/* ---- إصلاحات: رابط واتساب بعد الإرسال + موضع الأقسام تحت الهيدر + تمييز العنوان على الموبايل ---- */
+.form-note{overflow-wrap:anywhere;word-break:break-word}
+.form-note a{color:inherit;font-weight:800;text-decoration:underline}
+section[id]{scroll-margin-top:84px}
+@media (max-width:880px){section[id]{scroll-margin-top:76px}}
+@media (max-width:700px){
+  .hero h1 .hl{
+    white-space:normal;
+    background:linear-gradient(rgba(242,179,75,.38),rgba(242,179,75,.38)) no-repeat 0 92%/100% 7px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    padding-bottom:2px;
+  }
+  .hero h1 .hl::after{display:none}
+}
