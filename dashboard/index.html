@@ -126,6 +126,13 @@
 
   /* الرسم البياني */
   .chartbox{display:flex;gap:10px;align-items:stretch}
+  /* chart fills its panel so both dashboard columns end level (two-column layout only) */
+  @media (min-width:1051px){
+    .panel.chart-panel{display:flex;flex-direction:column}
+    .chart-panel .chartbox{flex:1;min-height:214px}
+    .chart-panel #chart{flex:1;min-height:0;display:flex}
+    .chart-panel .yaxis,.chart-panel .bars-wrap{height:auto}
+  }
   #chart{display:flex;gap:10px;flex:1;min-width:0}
   .yaxis{display:flex;flex-direction:column;justify-content:space-between;height:214px;padding-bottom:26px;font-size:11px;color:var(--muted);text-align:end;min-width:24px}
   .bars-wrap{display:flex;align-items:flex-end;gap:10px;height:214px;flex:1}
@@ -262,7 +269,7 @@
     <section class="view" id="view-dashboard">
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
-        <div class="panel">
+        <div class="panel chart-panel">
           <h3>الطلبات الأسبوعية</h3>
           <p class="hint" id="chartHint">آخر 8 أسابيع</p>
           <div class="legend"><span><i class="d-done"></i>مكتملة</span><span><i class="d-cancel"></i>ملغاة</span></div>
