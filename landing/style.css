@@ -164,8 +164,8 @@ img,svg{display:block}
 }
 .badge b{display:block;font-weight:700;color:var(--ink)}
 .badge small{color:var(--muted);font-size:11px}
-.badge-a{top:6px;inset-inline-start:-14px}
-.badge-b{bottom:26px;inset-inline-end:-6px}
+.badge-a{top:-10px;inset-inline-start:-24px}
+.badge-b{bottom:18px;inset-inline-end:-12px}
 .badge-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
 .badge-ic.ok{background:#e7f7ef;color:#0f7a4f}
 .badge-ic.go{background:#fff5e3;color:#a9700c}
@@ -322,8 +322,8 @@ input::placeholder,textarea::placeholder{color:#9aaaa4}
   .hero-grid{grid-template-columns:1fr;gap:34px;padding:48px 22px 58px}
   .hero-art{min-height:0;display:flex;justify-content:center}
   .req-card{margin-inline-start:0}
-  .badge-a{inset-inline-start:-6px}
-  .badge-b{inset-inline-end:-6px}
+  .badge-a{top:-10px;inset-inline-start:-10px}
+  .badge-b{inset-inline-end:-10px}
   .art-blob{inset-inline-end:auto;inset-inline-start:50%;transform:translateX(50%)}
   .why-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
   .cards{grid-template-columns:1fr 1fr}
