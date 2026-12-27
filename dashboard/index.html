@@ -21,7 +21,6 @@
   aside a:hover{background:rgba(255,255,255,.06);color:#fff}
   aside a.on{background:rgba(59,130,246,.18);color:#fff;box-shadow:inset 3px 0 0 #3b82f6}
   aside .ico{width:18px;text-align:center;opacity:.9}
-  aside .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.09);padding-top:14px;font-size:12.5px;color:#8b99b3}
   /* main */
   main{padding:24px 28px 40px}
   .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
@@ -38,8 +37,8 @@
   .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
   .kpi .lab{color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
   .kpi b{display:block;font-size:26px;margin:8px 0 2px;letter-spacing:-.5px}
-  .kpi .d{font-size:12.5px;font-weight:600}
-  .kpi .d.note{display:block;margin-top:3px;color:var(--muted);font-weight:600}
+  .kpi .d{font-size:12.5px;font-weight:600;line-height:1.45}
+  .kpi .d.note{display:block;margin-top:7px;color:var(--muted);font-weight:600}
   .kic{width:15px;height:15px;color:#9aa8c0;flex:0 0 auto}
   .up{color:var(--ok)} .down{color:var(--bad)}
   .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:18px}
@@ -87,7 +86,7 @@
     aside{padding:12px 12px 8px;gap:4px;flex-direction:row;flex-wrap:wrap;align-items:center}
     aside .brand{margin:0 4px 6px;font-size:15px;flex:1 0 100%}
     aside .brand .m{width:28px;height:28px;font-size:14px}
-    aside .grp,aside .foot{display:none}
+    aside .grp{display:none}
     aside a{padding:7px 10px;font-size:12.5px;border-radius:8px}
     aside a .ico{width:14px}
     main{padding:14px 12px 28px;min-width:0;max-width:100%}
@@ -249,7 +248,6 @@
     <a href="#/orders" data-view="orders"><span class="ico">▤</span> الطلبات</a>
     <div class="grp">أدوات</div>
     <a href="#/calc" data-view="calc"><span class="ico">∑</span> حاسبة الأسعار</a>
-    <div class="foot">آخر مزامنة: <span id="syncTime">—</span><br>النسخة 2.4</div>
   </aside>
 
   <main>
@@ -1048,7 +1046,6 @@
     state.orders = baseOrders().concat(loadAdded());
     el('demoBanner').hidden = !state.settings.showBanner;
     var now = new Date();
-    el('syncTime').textContent = 'اليوم ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
     renderAll();
     renderCalc();
     bind();
