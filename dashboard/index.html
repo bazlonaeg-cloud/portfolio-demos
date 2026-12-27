@@ -39,6 +39,8 @@
   .kpi .lab{color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
   .kpi b{display:block;font-size:26px;margin:8px 0 2px;letter-spacing:-.5px}
   .kpi .d{font-size:12.5px;font-weight:600}
+  .kpi .d.note{display:block;margin-top:3px;color:var(--muted);font-weight:600}
+  .kic{width:15px;height:15px;color:#9aa8c0;flex:0 0 auto}
   .up{color:var(--ok)} .down{color:var(--bad)}
   .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:18px}
   .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -224,6 +226,7 @@
   @media (max-width:820px){
     input.search{min-width:0;flex:1 1 100%;order:3}
     .yaxis,.bars-wrap{height:170px}
+    .bars-wrap .bar>span .wkw{display:none}
     .set-row{flex-direction:column;align-items:flex-start;gap:8px}
   }
 
@@ -249,7 +252,7 @@
         <div class="sub" id="viewSub">ملخّص آخر 30 يومًا</div>
       </div>
       <div class="actions">
-        <input class="search" id="search" type="search" placeholder="⌕ بحث عن طلب أو عميل..." aria-label="بحث عن طلب أو عميل">
+        <input class="search" id="search" type="search" placeholder="بحث عن طلب أو عميل..." aria-label="بحث عن طلب أو عميل">
         <button class="btn btn-o" id="exportBtn">تصدير Excel</button>
         <button class="btn btn-b" id="newBtn">+ طلب جديد</button>
         <div class="avatar">أح</div>
@@ -451,7 +454,7 @@
       if (back > 21 && status !== 'cancel') status = 'done';
       list.push({
         id: 10482 - i,
-        customer: 'عميل ' + arNum(1 + Math.floor(rnd() * 24)),
+        customer: 'عميل ' + (1 + Math.floor(rnd() * 24)),
         productId: product.id,
         qty: qty,
         custom: custom, cut: cut, fix: fix, rush: rush,
@@ -561,7 +564,7 @@
       var from = w * 7 + 6, to = w * 7;           // أقدم أسبوع أولًا
       var list = state.orders.filter(function (o) { return inWindow(o, from, to); });
       weeks.push({
-        label: 'أ' + arNum(8 - w),
+        label: String(8 - w),
         done: list.filter(function (o) { return o.status === 'done'; }).length,
         cancel: list.filter(function (o) { return o.status === 'cancel'; }).length,
         total: list.length,
@@ -707,16 +710,22 @@
 
   function renderKpis() {
     var k = kpis();
+    var ic = {
+      list: '<svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8.5 6h11M8.5 12h11M8.5 18h11"/><circle cx="4.4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>',
+      money: '<svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.2" y="6.5" width="19.6" height="11" rx="2.4"/><circle cx="12" cy="12" r="2.9"/></svg>',
+      divide: '<svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 12h11"/><circle cx="12" cy="6.6" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.35" fill="currentColor" stroke="none"/></svg>',
+      clock: '<svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3.1 2.1"/></svg>'
+    };
     el('kpis').innerHTML =
-      '<div class="kpi"><div class="lab"><span>إجمالي الطلبات</span><span>▤</span></div>' +
+      '<div class="kpi"><div class="lab"><span>إجمالي الطلبات</span>' + ic.list + '</div>' +
         '<b>' + num(k.count) + '</b>' +
         '<span class="d">' + num(k.paid) + ' محتسبة في الإيرادات · ' + num(k.cancel) + ' ملغاة</span></div>' +
-      '<div class="kpi"><div class="lab"><span>الإيرادات</span><span>$</span></div>' +
+      '<div class="kpi"><div class="lab"><span>الإيرادات</span>' + ic.money + '</div>' +
         '<b>' + money(k.revenue) + '</b>' + trend(k.revenue, k.revenuePrev) + '</div>' +
-      '<div class="kpi"><div class="lab"><span>متوسط قيمة الطلب</span><span>∑</span></div>' +
+      '<div class="kpi"><div class="lab"><span>متوسط قيمة الطلب</span>' + ic.divide + '</div>' +
         '<b>' + money(k.avg, 1) + '</b>' + trend(k.avg, k.avgPrev) +
-        '<span class="d">الإيرادات ÷ ' + num(k.paid) + ' طلب محتسب</span></div>' +
-      '<div class="kpi"><div class="lab"><span>طلبات قيد التنفيذ</span><span>◔</span></div>' +
+        '<span class="d note">الإيرادات ÷ ' + num(k.paid) + ' طلب محتسب</span></div>' +
+      '<div class="kpi"><div class="lab"><span>طلبات قيد التنفيذ</span>' + ic.clock + '</div>' +
         '<b>' + num(k.prog) + '</b><span class="d" style="color:var(--warn)">' +
         (k.late ? k.late + ' منها متأخرة يومين أو أكتر' : 'مفيش طلبات متأخرة') + '</span></div>';
   }
@@ -731,11 +740,11 @@
     for (var v = top; v >= 0; v -= step) axis += '<span>' + v + '</span>';
     var bars = weeks.map(function (w) {
       var hd = Math.round(w.done / top * 100), hc = Math.round(w.cancel / top * 100);
-      return '<div class="bar" title="' + w.label + ': مكتملة ' + w.done + ' — ملغاة ' + w.cancel + '">' +
+      return '<div class="bar" title="أسبوع ' + w.label + ': مكتملة ' + w.done + ' — ملغاة ' + w.cancel + '">' +
         '<div class="bars">' +
           '<i class="done" style="height:' + hd + '%">' + (w.done ? '<b>' + w.done + '</b>' : '') + '</i>' +
           '<i class="cancel" style="height:' + hc + '%">' + (w.cancel ? '<b>' + w.cancel + '</b>' : '') + '</i>' +
-        '</div><span>' + w.label + '</span></div>';
+        '</div><span><span class="wkw">أسبوع </span>' + w.label + '</span></div>';
     }).join('');
     el('chart').innerHTML = '<div class="yaxis">' + axis + '</div><div class="bars-wrap">' + bars + '</div>';
     el('chartHint').textContent = 'آخر 8 أسابيع — من ' + fmtDate(weeks[0].from) + ' إلى ' + fmtDate(weeks[7].to);
