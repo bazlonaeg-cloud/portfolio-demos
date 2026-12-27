@@ -941,6 +941,7 @@
     closeModal();
     renderAll();
     if (state.view !== 'orders') navigate('#/orders'); else renderOrders();
+    el('viewSub').textContent = VIEWS[state.view].sub();
     setTimeout(function () { state.lastAdded = null; }, 4000);
   }
 
